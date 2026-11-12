@@ -1077,7 +1077,7 @@
        INTERACTIVE SCRIPTS
        ========================================================================= -->
   <script>
-    // 1. CINEMATIC FULL-SCREEN ZOOM-OUT REVEAL & DEFAULT SONG 1 AUDIO SYSTEM WITH 2-SECOND 60% VOLUME FADE-IN
+    // 1. CINEMATIC FULL-SCREEN ZOOM-OUT REVEAL & DEFAULT SONG 1 AUDIO SYSTEM WITH 3-SECOND 50% SOOTHING FADE-IN
     let isMusicPlaying = false;
     let isMuted = false;
     let currentSongKey = 'song1';
@@ -1085,8 +1085,8 @@
     let melodyLoop = null;
     let audioFadeInterval = null;
     let isInvitationOpen = false;
-    const DEFAULT_MAX_VOLUME = 0.60; // 60% Default Volume
-    const FADE_IN_DURATION_MS = 2000; // Calm 2-Second Fade-In
+    const DEFAULT_MAX_VOLUME = 0.50; // 50% Default Volume
+    const FADE_IN_DURATION_MS = 3000; // Ultra-Soothing 3-Second Fade-In
 
     // Default Song 1 Configuration:
     // Place song1.mp3 in your project folder.
@@ -1118,7 +1118,7 @@
       // 2. Unlock page scrolling so user can explore all remaining details below
       document.body.classList.remove('stage-locked');
 
-      // 3. Play Song 1 by default (calmly fading in to 60% volume over 2 seconds) & show speaker button
+      // 3. Play Song 1 by default (calmly fading in to 50% volume over 3 seconds) & show speaker button
       selectWeddingSong('song1');
       musicToggle.classList.remove('hidden');
       musicToggle.classList.add('flex');
@@ -1171,16 +1171,18 @@
         audioFadeInterval = null;
       }
       audioEl.volume = 0;
-      const steps = 40;
+      const steps = 60;
       const stepTime = durationMs / steps;
-      const volumeStep = targetVolume / steps;
       let currentStep = 0;
 
       audioFadeInterval = setInterval(() => {
         currentStep++;
-        const nextVol = Math.min(targetVolume, currentStep * volumeStep);
-        audioEl.volume = nextVol;
+        const progress = Math.min(1, currentStep / steps);
+        // Smooth quadratic ease-in curve so the music starts as a whisper and gently blooms to 50%
+        const easedVolume = targetVolume * (progress * progress);
+        audioEl.volume = Math.min(targetVolume, easedVolume);
         if (currentStep >= steps) {
+          audioEl.volume = targetVolume;
           clearInterval(audioFadeInterval);
           audioFadeInterval = null;
         }
@@ -1193,12 +1195,12 @@
         if (!synth) {
           synth = new Tone.PolySynth(Tone.Synth, {
             oscillator: { type: 'sine' },
-            envelope: { attack: 1.2, decay: 1.5, sustain: 0.4, release: 2.5 }
+            envelope: { attack: 1.5, decay: 1.5, sustain: 0.4, release: 2.8 }
           }).toDestination();
         }
-        // Calmly ramp synth volume over 2 seconds to a softer 60%-equivalent level (-20 dB)
-        synth.volume.value = -48;
-        synth.volume.rampTo(-20, 2.0);
+        // Calmly ramp synth volume over 3 seconds to a softer 50%-equivalent level (-22 dB)
+        synth.volume.value = -52;
+        synth.volume.rampTo(-22, 3.0);
 
         if (melodyLoop) {
           melodyLoop.stop();
@@ -1229,7 +1231,7 @@
       const audioEl = document.getElementById('audio_' + songKey);
       if (audioEl) {
         audioEl.volume = 0;
-        // Attempt to play song1.mp3 with a calm 2-second fade-in up to 60% volume
+        // Attempt to play song1.mp3 with a calm 3-second fade-in up to 50% volume
         const playPromise = audioEl.play();
         if (playPromise !== undefined) {
           playPromise
