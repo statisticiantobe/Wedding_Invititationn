@@ -16,13 +16,25 @@
   <!-- Tone.js for Soft Ambient Wedding Music -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <!-- Vercel Web Analytics & Speed Insights (For Static HTML) -->
+  <!-- Vercel Web Analytics & Speed Insights (Loaded safely on deployed domains only) -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    (function () {
+      var host = window.location.hostname || '';
+      if (host && host !== 'localhost' && host !== '127.0.0.1' && window.location.protocol.indexOf('http') === 0 && host.indexOf('vercel.app') !== -1) {
+        var vaScript = document.createElement('script');
+        vaScript.defer = true;
+        vaScript.src = '/_vercel/insights/script.js';
+        document.head.appendChild(vaScript);
+
+        var siScript = document.createElement('script');
+        siScript.defer = true;
+        siScript.src = '/_vercel/speed-insights/script.js';
+        document.head.appendChild(siScript);
+      }
+    })();
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
 
   <script>
     tailwind.config = {
@@ -210,7 +222,7 @@
       animation: garlandSwingRight 6s ease-in-out 1.4s infinite;
     }
 
-    /* Shimmering Royal Green & Gold Button Glow */
+    /* Shimmering Golden Button Glow */
     @keyframes buttonPulse {
       0%, 100% {
         box-shadow: 0 0 16px 2px rgba(212, 175, 55, 0.45), 0 0 0 0 rgba(230, 199, 134, 0.55), 0 10px 28px -4px rgba(15, 36, 20, 0.7);
@@ -772,7 +784,7 @@
     </section>
 
     <!-- =======================================================================
-         4. LIVE GUEST ENTRIES & WISHES WALL (STARTS EMPTY FOR REAL GUESTS)
+         4. LIVE GUEST ENTRIES & WISHES WALL (SHARED PUBLICLY FOR ALL VISITORS)
          ======================================================================= -->
     <section id="guestbookSection" class="py-10 px-6 relative overflow-hidden">
       <div class="reveal-up text-center mb-8 relative z-10">
@@ -1161,7 +1173,9 @@
           melodyLoop.dispose();
           melodyLoop = null;
         }
-        Tone.Transport.stop();
+        if (typeof Tone !== 'undefined' && Tone.Transport) {
+          Tone.Transport.stop();
+        }
       } catch (e) {}
     }
 
@@ -1191,6 +1205,7 @@
 
     async function startFallbackSynthForSong(songKey) {
       try {
+        if (typeof Tone === 'undefined') return;
         await Tone.start();
         if (!synth) {
           synth = new Tone.PolySynth(Tone.Synth, {
@@ -1555,40 +1570,79 @@
       window.open(url, '_blank');
     }
 
-    // 7. EMPTY GUEST WISHES WALL (Populates live when guests submit)
-    let guestEntries = [];
-    try {
-      const saved = localStorage.getItem('abhijith_reshma_live_wishes_empty');
-      guestEntries = saved ? JSON.parse(saved) : [];
-    } catch (e) {
-      guestEntries = [];
-    }
-
-    function saveGuestEntries() {
-      try {
-        localStorage.setItem('abhijith_reshma_live_wishes_empty', JSON.stringify(guestEntries));
-      } catch (e) {}
-    }
-
     function insertQuickWish(text) {
       const box = document.getElementById('guestMessage');
       box.value = text;
       box.focus();
     }
 
-    function likeWish(id) {
-      const item = guestEntries.find(w => w.id === id);
-      if (item) {
-        item.hearts += 1;
-        saveGuestEntries();
-        renderGuestWishes();
+    // Safe fallback stubs so form handlers never throw before the Firebase module finishes loading
+    window.submitGuestEntry = window.submitGuestEntry || function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+    };
+    window.likeWish = window.likeWish || function () {};
+  </script>
+
+  <!-- 7. PUBLIC LIVE GUEST WISHES WALL (SHARED ACROSS ALL VISITORS IN REAL TIME) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'default-app-id';
+
+    function parseFirebaseConfig() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return null;
+        if (typeof __firebase_config === 'object') return __firebase_config;
+        const parsed = JSON.parse(__firebase_config);
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (e) {
+        return null;
       }
+    }
+
+    const firebaseConfig = parseFirebaseConfig() || {
+      apiKey: "AIzaSyAx30Das0ZgyM93jMLUjnloZ6byjAiBN-k",
+      authDomain: "weddinginvitation-9a7cd.firebaseapp.com",
+      projectId: "weddinginvitation-9a7cd",
+      storageBucket: "weddinginvitation-9a7cd.firebasestorage.app",
+      messagingSenderId: "917369039353",
+      appId: "1:917369039353:web:9de82cff0693c0204eb528",
+      measurementId: "G-Q7NEK6DSN6"
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let guestEntries = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatWishTime(createdAt) {
+      if (!createdAt) return 'Just now';
+      const diffMs = Date.now() - createdAt;
+      const diffMins = Math.floor(diffMs / 60000);
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins} min${diffMins === 1 ? '' : 's'} ago`;
+      const diffHours = Math.floor(diffMins / 60);
+      if (diffHours < 24) return `${diffHours} hr${diffHours === 1 ? '' : 's'} ago`;
+      const dateObj = new Date(createdAt);
+      return dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
     }
 
     function renderGuestWishes() {
       const container = document.getElementById('wishesWallContainer');
       const totalWishesEl = document.getElementById('totalWishesCount');
       const totalGuestsEl = document.getElementById('totalGuestsCount');
+      if (!container || !totalWishesEl || !totalGuestsEl) return;
 
       totalWishesEl.textContent = guestEntries.length;
       totalGuestsEl.textContent = guestEntries.length;
@@ -1613,8 +1667,16 @@
       }
 
       container.innerHTML = guestEntries.map(entry => {
-        const initials = entry.name
-          .split(' ')
+        const safeName = escapeHtml(entry.name || 'Guest');
+        const safeRelation = escapeHtml(entry.relation || '');
+        const safeAttendance = escapeHtml(entry.attendance || '');
+        const safeMessage = escapeHtml(entry.message || '');
+        const safeId = escapeHtml(entry.id);
+        const timeLabel = formatWishTime(entry.createdAt);
+
+        const initials = (entry.name || 'G')
+          .trim()
+          .split(/\s+/)
           .map(part => part[0])
           .join('')
           .substring(0, 2)
@@ -1625,35 +1687,35 @@
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-dark to-gold flex items-center justify-center text-champagne font-serif font-bold text-base shadow-sm shrink-0">
-                  ${initials}
+                  ${escapeHtml(initials)}
                 </div>
                 <div>
-                  <h6 class="font-serif font-bold text-lg text-espresso leading-tight">${entry.name}</h6>
+                  <h6 class="font-serif font-bold text-lg text-espresso leading-tight">${safeName}</h6>
                   <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                     <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold/15 text-gold-dark font-semibold">
-                      ${entry.relation}
+                      ${safeRelation}
                     </span>
                     <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage/15 text-sage font-medium">
-                      ${entry.attendance}
+                      ${safeAttendance}
                     </span>
                   </div>
                 </div>
               </div>
-              <span class="text-[11px] text-espresso/50 whitespace-nowrap">${entry.time}</span>
+              <span class="text-[11px] text-espresso/50 whitespace-nowrap">${timeLabel}</span>
             </div>
 
             <p class="font-serif italic text-base text-espresso/85 mt-3.5 leading-relaxed bg-white/60 p-3.5 rounded-xl border border-gold/20">
-              "${entry.message}"
+              "${safeMessage}"
             </p>
 
             <div class="flex items-center justify-end mt-3">
               <button
                 type="button"
-                onclick="likeWish(${entry.id})"
+                onclick="likeWish('${safeId}')"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blush/60 hover:bg-blush text-espresso text-xs font-medium transition-transform active:scale-90 cursor-pointer"
               >
                 <span class="text-rose-600">❤️</span>
-                <span>${entry.hearts}</span>
+                <span>${entry.hearts || 1}</span>
               </button>
             </div>
           </div>
@@ -1661,7 +1723,78 @@
       }).join('');
     }
 
-    function submitGuestEntry(e) {
+    async function initPublicWishes() {
+      renderGuestWishes();
+      if (!firebaseConfig) {
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } catch (tokenErr) {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        const wishesColRef = collection(db, 'artifacts', appId, 'public', 'data', 'guest_wishes');
+        onSnapshot(
+          wishesColRef,
+          (snapshot) => {
+            const loaded = [];
+            snapshot.forEach((docSnap) => {
+              loaded.push({
+                id: docSnap.id,
+                ...docSnap.data()
+              });
+            });
+            // Sort newest wishes first in JavaScript memory
+            loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            guestEntries = loaded;
+            renderGuestWishes();
+          },
+          (error) => {
+            console.warn('Public guest wishes listener:', error.message || error);
+          }
+        );
+      } catch (err) {
+        console.warn('Public guest wishes initialization:', err.message || err);
+      }
+    }
+
+    window.likeWish = async function (id) {
+      const item = guestEntries.find(w => String(w.id) === String(id));
+      if (!item) return;
+
+      const updatedHearts = (item.hearts || 1) + 1;
+
+      if (db && currentUser) {
+        try {
+          const wishDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'guest_wishes', String(id));
+          await updateDoc(wishDocRef, { hearts: updatedHearts });
+        } catch (err) {
+          item.hearts = updatedHearts;
+          renderGuestWishes();
+        }
+      } else {
+        item.hearts = updatedHearts;
+        renderGuestWishes();
+      }
+    };
+
+    window.submitGuestEntry = async function (e) {
       e.preventDefault();
       const nameInput = document.getElementById('guestName');
       const relationInput = document.getElementById('guestRelation');
@@ -1675,20 +1808,31 @@
 
       if (!name || !message) return;
 
-      const newEntry = {
-        id: Date.now(),
+      const newEntryData = {
         name,
         relation,
         attendance,
         message,
-        time: 'Just now',
+        createdAt: Date.now(),
         hearts: 1
       };
 
-      guestEntries.unshift(newEntry);
-      saveGuestEntries();
-      renderGuestWishes();
-      triggerCelebrationPetalBurst();
+      if (db && currentUser) {
+        try {
+          const wishesColRef = collection(db, 'artifacts', appId, 'public', 'data', 'guest_wishes');
+          await addDoc(wishesColRef, newEntryData);
+        } catch (err) {
+          guestEntries.unshift({ id: String(Date.now()), ...newEntryData });
+          renderGuestWishes();
+        }
+      } else {
+        guestEntries.unshift({ id: String(Date.now()), ...newEntryData });
+        renderGuestWishes();
+      }
+
+      if (typeof window.triggerCelebrationPetalBurst === 'function') {
+        window.triggerCelebrationPetalBurst();
+      }
 
       nameInput.value = '';
       messageInput.value = '';
@@ -1697,9 +1841,9 @@
       setTimeout(() => {
         toast.classList.add('hidden');
       }, 4500);
-    }
+    };
 
-    renderGuestWishes();
+    initPublicWishes();
   </script>
 </body>
 </html>
