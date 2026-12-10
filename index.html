@@ -477,6 +477,33 @@
         </span>
       </div>
 
+      <!-- WEDDING DAY ONLY (Dec 20, 2026): "See You at the Muhurtham" Green Venue Quick-Card Above Cover Screen -->
+      <div id="weddingDayTopVenueCard" class="hidden relative z-20 mx-auto mt-4 px-4 w-full max-w-sm">
+        <div
+          class="rounded-2xl p-3.5 sm:p-4 text-center shadow-2xl border border-gold-light/70 backdrop-blur-md"
+          style="background: linear-gradient(135deg, rgba(27, 59, 34, 0.94) 0%, rgba(45, 90, 54, 0.94) 100%);"
+        >
+          <p class="font-script text-2xl sm:text-3xl text-gold-light leading-tight">
+            See You at the Muhurtham
+          </p>
+          <p class="font-serif text-xs sm:text-sm text-champagne/95 tracking-wide mt-0.5">
+            Hi-Tech Auditorium • Palakkad, Kerala
+          </p>
+          <a
+            href="https://maps.google.com/?q=HI-TECH+AUDITORIUM+PALAKKAD+KERALA+678004"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2.5 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#F3DFA2] via-[#D4AF37] to-[#AA8018] text-[#2C1E0B] font-serif text-xs uppercase tracking-[0.2em] font-bold border border-[#FFF6D6] shadow-md hover:scale-105 active:scale-95 transition-transform"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span>Open Google Maps</span>
+          </a>
+        </div>
+      </div>
+
       <!-- Bottom Non-Overlapping Vertical Flex Stack -->
       <div class="relative z-10 w-full px-6 pt-16 pb-10 sm:pb-12 mt-auto flex flex-col items-center text-center">
 
@@ -556,29 +583,59 @@
           Begin their forever together
         </p>
 
-        <h3 class="font-serif text-2xl sm:text-3xl text-espresso font-bold mb-1">
-          Countdown for their day
-        </h3>
-        <p class="text-[11px] uppercase tracking-[0.22em] text-espresso/65 mb-5">
-          Sunday, 20 December 2026 • 10.45am to 11.30am
-        </p>
+        <!-- STATE 1: BEFORE WEDDING DAY (Countdown Timer) -->
+        <div id="countdownTimerGroup">
+          <h3 class="font-serif text-2xl sm:text-3xl text-espresso font-bold mb-1">
+            Countdown for their day
+          </h3>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-espresso/65 mb-5">
+            Sunday, 20 December 2026 • 10.45am to 11.30am
+          </p>
 
-        <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
-          <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
-            <span id="days" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
-            <span class="text-[10px] uppercase tracking-widest text-espresso/70">Days</span>
+          <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+            <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="days" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-espresso/70">Days</span>
+            </div>
+            <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="hours" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-espresso/70">Hours</span>
+            </div>
+            <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="minutes" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-espresso/70">Mins</span>
+            </div>
+            <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="seconds" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
+              <span class="text-[10px] uppercase tracking-widest text-espresso/70">Secs</span>
+            </div>
           </div>
-          <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
-            <span id="hours" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
-            <span class="text-[10px] uppercase tracking-widest text-espresso/70">Hours</span>
+        </div>
+
+        <!-- STATE 2: ON WEDDING DAY (Dec 20, 2026 00:00 AM — Animated Golden Status Badge) -->
+        <div id="weddingDayStatusGroup" class="hidden max-w-sm mx-auto mt-2">
+          <div
+            class="btn-glow rounded-3xl p-6 sm:p-7 border-2 border-[#FFF6D6] shadow-xl text-center"
+            style="background: linear-gradient(135deg, #F3DFA2 0%, #D4AF37 50%, #AA8018 100%);"
+          >
+            <p class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E0B] tracking-wide">
+              ✨ Today is the Auspicious Day! ✨
+            </p>
+            <p class="font-serif italic text-base sm:text-lg text-[#2C1E0B]/95 mt-2">
+              Abhijith &amp; Reshma are tying the knot today
+            </p>
           </div>
-          <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
-            <span id="minutes" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
-            <span class="text-[10px] uppercase tracking-widest text-espresso/70">Mins</span>
-          </div>
-          <div class="glass-card rounded-2xl py-3.5 px-2 shadow-sm">
-            <span id="seconds" class="font-serif text-3xl sm:text-4xl font-bold text-gold-dark block">00</span>
-            <span class="text-[10px] uppercase tracking-widest text-espresso/70">Secs</span>
+        </div>
+
+        <!-- STATE 3: POST-WEDDING THANK-YOU NOTE (From Dec 22, 2026 00:00 AM Onward) -->
+        <div id="postWeddingThankYouGroup" class="hidden max-w-md mx-auto mt-2">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold/45 shadow-lg text-center">
+            <p class="font-serif italic text-lg sm:text-xl gold-gradient-text font-semibold leading-relaxed">
+              "Thank you for filling our wedding day with your love, laughter, and heartfelt blessings. Every moment meant the world to us."
+            </p>
+            <p class="font-script text-3xl sm:text-4xl gold-gradient-text mt-3 py-1">
+              — With love, Abhijith &amp; Reshma
+            </p>
           </div>
         </div>
       </div>
@@ -1346,31 +1403,32 @@
         ctx.translate(this.x, this.y);
         ctx.rotate(this.angle);
         ctx.fillStyle = this.color;
-        ctx.beginPath();
+
         if (this.type === 'petal') {
-          ctx.moveTo(0, 0);
-          ctx.bezierCurveTo(this.size / 2, -this.size / 2, this.size, this.size / 3, 0, this.size);
-          ctx.bezierCurveTo(-this.size, this.size / 3, -this.size / 2, -this.size / 2, 0, 0);
+          ctx.beginPath();
+          ctx.moveTo(0, -this.size * 0.5);
+          ctx.bezierCurveTo(
+            this.size * 0.7, -this.size * 0.9,
+            this.size * 0.9, this.size * 0.2,
+            0, this.size * 0.9
+          );
+          ctx.bezierCurveTo(
+            -this.size * 0.9, this.size * 0.2,
+            -this.size * 0.7, -this.size * 0.9,
+            0, -this.size * 0.5
+          );
+          ctx.fill();
         } else {
-          ctx.arc(0, 0, this.size / 3.2, 0, Math.PI * 2);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.size * 0.45, this.size * 0.25, 0, 0, Math.PI * 2);
+          ctx.fill();
         }
-        ctx.fill();
         ctx.restore();
       }
     }
 
-    const totalParticles = window.innerWidth < 640 ? 32 : 48;
-    for (let i = 0; i < totalParticles; i++) {
+    for (let i = 0; i < 42; i++) {
       petals.push(new Petal(false));
-    }
-
-    function triggerCelebrationPetalBurst() {
-      for (let i = 0; i < 25; i++) {
-        petals.push(new Petal(true));
-      }
-      setTimeout(() => {
-        petals.splice(totalParticles, 25);
-      }, 5000);
     }
 
     function animatePetals() {
@@ -1383,13 +1441,67 @@
     }
     animatePetals();
 
-    // 3. LIVE COUNTDOWN TIMER TO 20 DECEMBER 2026, 10:45 AM
-    const weddingTimestamp = new Date('2026-12-20T10:45:00+05:30').getTime();
+    function triggerCelebrationPetalBurst() {
+      for (let i = 0; i < 36; i++) {
+        const burstPetal = new Petal(true);
+        burstPetal.x = canvas.width * 0.5 + (Math.random() - 0.5) * canvas.width * 0.7;
+        burstPetal.y = canvas.height * (0.15 + Math.random() * 0.45);
+        burstPetal.speedY = Math.random() * 2.5 + 1.0;
+        burstPetal.speedX = (Math.random() - 0.5) * 3.2;
+        petals.push(burstPetal);
+      }
+      if (petals.length > 130) {
+        petals.splice(42, petals.length - 130);
+      }
+    }
+    window.triggerCelebrationPetalBurst = triggerCelebrationPetalBurst;
+
+    // 3. LIVE COUNTDOWN & AUTOMATIC DATE-BASED KEEPSAKE TRANSITIONS
+    // - Before Dec 20, 2026 00:00 AM IST: Live Countdown to 10:45 AM
+    // - Dec 20, 2026 00:00 AM – Dec 21, 2026 11:59 PM IST: Wedding Day Status Badge + Top Green Venue Card + Petal Shower
+    // - From Dec 22, 2026 00:00 AM IST onward: Newlyweds Thank-You Note in Golden-Serif & Calligraphic Style
+    const weddingMidnightTimestamp = new Date('2026-12-20T00:00:00+05:30').getTime();
+    const weddingMuhurthamTimestamp = new Date('2026-12-20T10:45:00+05:30').getTime();
+    const thankYouStartTimestamp = new Date('2026-12-22T00:00:00+05:30').getTime();
+    let hasTriggeredWeddingDayOpeningPetals = false;
 
     function updateCountdown() {
       const now = new Date().getTime();
-      const diff = weddingTimestamp - now;
+      const countdownGroup = document.getElementById('countdownTimerGroup');
+      const weddingDayGroup = document.getElementById('weddingDayStatusGroup');
+      const thankYouGroup = document.getElementById('postWeddingThankYouGroup');
+      const topVenueCard = document.getElementById('weddingDayTopVenueCard');
 
+      // STATE 3: From Dec 22, 2026 00:00 AM onward -> Post-Wedding Thank-You Note
+      if (now >= thankYouStartTimestamp) {
+        if (countdownGroup) countdownGroup.classList.add('hidden');
+        if (weddingDayGroup) weddingDayGroup.classList.add('hidden');
+        if (topVenueCard) topVenueCard.classList.add('hidden');
+        if (thankYouGroup) thankYouGroup.classList.remove('hidden');
+        return;
+      }
+
+      // STATE 2: Starting midnight on Dec 20, 2026 (00:00 AM) -> Auspicious Day Badge + Top Venue Quick-Card + Celebratory Petals
+      if (now >= weddingMidnightTimestamp) {
+        if (countdownGroup) countdownGroup.classList.add('hidden');
+        if (thankYouGroup) thankYouGroup.classList.add('hidden');
+        if (weddingDayGroup) weddingDayGroup.classList.remove('hidden');
+        if (topVenueCard) topVenueCard.classList.remove('hidden');
+
+        if (!hasTriggeredWeddingDayOpeningPetals) {
+          hasTriggeredWeddingDayOpeningPetals = true;
+          triggerCelebrationPetalBurst();
+        }
+        return;
+      }
+
+      // STATE 1: Before Dec 20, 2026 -> Live Countdown Timer
+      if (countdownGroup) countdownGroup.classList.remove('hidden');
+      if (weddingDayGroup) weddingDayGroup.classList.add('hidden');
+      if (thankYouGroup) thankYouGroup.classList.add('hidden');
+      if (topVenueCard) topVenueCard.classList.add('hidden');
+
+      const diff = weddingMuhurthamTimestamp - now;
       if (diff <= 0) {
         document.getElementById('days').textContent = '00';
         document.getElementById('hours').textContent = '00';
