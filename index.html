@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Malayalam:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Tone.js for Soft Ambient Wedding Music -->
+  <!-- Tone.js for Soft Ambient Wedding Music Fallback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <!-- Vercel Web Analytics & Speed Insights (Loaded safely on deployed domains only) -->
@@ -104,15 +104,13 @@
 
     /* =====================================================================
        FULL-SCREEN HERO & CINEMATIC ZOOM-OUT (NO ARCH FRAME ON HERO)
-       Starts zoomed-in (scale 1.22) on the couple, then smoothly zooms out
-       to full-screen scale(1.0) when "ENTER THE WEDDING" is tapped.
        ===================================================================== */
     #heroSection {
       min-height: 100vh;
       min-height: 100svh;
     }
 
-    /* Tall, gradual multi-stop alpha-mask fade so the hero image melts into #FDFBF7 with zero horizontal line */
+    /* Tall, gradual multi-stop alpha-mask fade so the hero image melts into #FDFBF7 */
     .hero-image-mask {
       -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.68) 74%, rgba(0,0,0,0.28) 89%, rgba(0,0,0,0) 100%);
       mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.68) 74%, rgba(0,0,0,0.28) 89%, rgba(0,0,0,0) 100%);
@@ -435,13 +433,6 @@
 
     <!-- =======================================================================
          1. FULL-SCREEN HERO SECTION (100svh EDGE-TO-EDGE PHOTO, NO ARCH FRAME)
-            - Starts in .is-closeup (zoomed in on couple) with locked scroll.
-            - Top "✦ WEDDING INVITATION ✦" badge is hidden initially and slides
-              down from above the screen when "ENTER THE WEDDING" is clicked.
-            - Bottom smooth fade with strictly non-overlapping vertical stack:
-              1) Bride & Groom Name (Alex Brush calligraphic uppercase 'A')
-              2) Wedding Date & Venue below the name
-              3) "ENTER THE WEDDING" button below the date
          ======================================================================= -->
     <section id="heroSection" class="is-closeup relative w-full flex flex-col justify-between overflow-hidden select-none bg-[#FDFBF7]">
 
@@ -457,14 +448,14 @@
         <!-- Soft Top Vignette -->
         <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent pointer-events-none"></div>
 
-        <!-- Soft Mid-to-Lower Readability Wash Behind Text (Fades out before the bottom edge so no dark line is created) -->
+        <!-- Soft Mid-to-Lower Readability Wash Behind Text -->
         <div
           class="absolute inset-x-0 bottom-0 h-[75%] pointer-events-none"
           style="background: linear-gradient(180deg, rgba(28, 20, 16, 0) 0%, rgba(28, 20, 16, 0.46) 34%, rgba(28, 20, 16, 0.68) 64%, rgba(44, 34, 30, 0.38) 84%, rgba(253, 251, 247, 0) 100%);"
         ></div>
       </div>
 
-      <!-- Seamless Multi-Stop Bottom Dissolve Overlay into #FDFBF7 (Eliminates any white horizontal line between Screen 1 & Screen 2) -->
+      <!-- Seamless Multi-Stop Bottom Dissolve Overlay into #FDFBF7 -->
       <div
         class="absolute inset-x-0 bottom-0 h-44 sm:h-52 pointer-events-none z-[5]"
         style="background: linear-gradient(to bottom, rgba(253, 251, 247, 0) 0%, rgba(253, 251, 247, 0.35) 45%, rgba(253, 251, 247, 0.82) 78%, #FDFBF7 100%);"
@@ -477,42 +468,15 @@
         </span>
       </div>
 
-      <!-- WEDDING DAY ONLY (Dec 20, 2026): "See You at the Muhurtham" Green Venue Quick-Card Above Cover Screen -->
-      <div id="weddingDayTopVenueCard" class="hidden relative z-20 mx-auto mt-4 px-4 w-full max-w-sm">
-        <div
-          class="rounded-2xl p-3.5 sm:p-4 text-center shadow-2xl border border-gold-light/70 backdrop-blur-md"
-          style="background: linear-gradient(135deg, rgba(27, 59, 34, 0.94) 0%, rgba(45, 90, 54, 0.94) 100%);"
-        >
-          <p class="font-script text-2xl sm:text-3xl text-gold-light leading-tight">
-            See You at the Muhurtham
-          </p>
-          <p class="font-serif text-xs sm:text-sm text-champagne/95 tracking-wide mt-0.5">
-            Hi-Tech Auditorium • Palakkad, Kerala
-          </p>
-          <a
-            href="https://maps.google.com/?q=HI-TECH+AUDITORIUM+PALAKKAD+KERALA+678004"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-2.5 inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#F3DFA2] via-[#D4AF37] to-[#AA8018] text-[#2C1E0B] font-serif text-xs uppercase tracking-[0.2em] font-bold border border-[#FFF6D6] shadow-md hover:scale-105 active:scale-95 transition-transform"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            <span>Open Google Maps</span>
-          </a>
-        </div>
-      </div>
-
       <!-- Bottom Non-Overlapping Vertical Flex Stack -->
       <div class="relative z-10 w-full px-6 pt-16 pb-10 sm:pb-12 mt-auto flex flex-col items-center text-center">
 
-        <!-- 1. BRIDE & GROOM'S NAME (Pure Crisp White Both Before & After Clicking "ENTER THE WEDDING") -->
+        <!-- 1. BRIDE & GROOM'S NAME -->
         <h1 class="font-script text-5xl sm:text-7xl text-white font-normal py-4 px-3 leading-[1.35] tracking-normal">
           Abhijith <span class="text-white mx-1">&amp;</span> Reshma
         </h1>
 
-        <!-- 2. WEDDING DATE & VENUE (Directly Below Name — Never Overlaps) -->
+        <!-- 2. WEDDING DATE & VENUE -->
         <div class="mt-1 flex flex-col items-center">
           <p class="font-serif text-xl sm:text-2xl font-medium text-gold-light tracking-wide">
             Sunday, 20 December 2026
@@ -522,7 +486,7 @@
           </p>
         </div>
 
-        <!-- 3. "ENTER THE WEDDING" BUTTON (Elegant Golden Background with Complementary Border & Deep Espresso-Gold Letters, ~20% Smaller) -->
+        <!-- 3. "ENTER THE WEDDING" BUTTON (Elegant Golden Background, ~20% Smaller) -->
         <div id="enterBtnWrapper" class="w-full flex flex-col items-center mt-5">
           <button
             id="enterWeddingBtn"
@@ -538,7 +502,7 @@
           </span>
         </div>
 
-        <!-- 4. REVEALED QUOTE & SCROLL CUE (Clean, Shadowless Typography with Darker Rich Golden-Amber Muhurtham Line) -->
+        <!-- 4. REVEALED QUOTE & SCROLL CUE -->
         <div id="heroExtraDetails" class="w-full flex flex-col items-center pb-8">
           <p class="font-serif italic font-normal text-base sm:text-lg text-white max-w-xs sm:max-w-md leading-relaxed mt-2" style="text-shadow: none;">
             "Two souls but a single thought, two hearts that beat as one."
@@ -612,19 +576,14 @@
           </div>
         </div>
 
-        <!-- STATE 2: ON WEDDING DAY (Dec 20, 2026 00:00 AM — Animated Golden Status Badge) -->
-        <div id="weddingDayStatusGroup" class="hidden max-w-sm mx-auto mt-2">
-          <div
-            class="btn-glow rounded-3xl p-6 sm:p-7 border-2 border-[#FFF6D6] shadow-xl text-center"
-            style="background: linear-gradient(135deg, #F3DFA2 0%, #D4AF37 50%, #AA8018 100%);"
-          >
-            <p class="font-serif text-xl sm:text-2xl font-bold text-[#2C1E0B] tracking-wide">
-              ✨ Today is the Auspicious Day! ✨
-            </p>
-            <p class="font-serif italic text-base sm:text-lg text-[#2C1E0B]/95 mt-2">
-              Abhijith &amp; Reshma are tying the knot today
-            </p>
-          </div>
+        <!-- STATE 2: ON WEDDING DAY (Dec 20, 2026 00:00 AM — Single-Line Golden Calligraphic Display, No Box) -->
+        <div id="weddingDayStatusGroup" class="hidden w-full mx-auto mt-2 text-center">
+          <p class="font-script gold-gradient-text whitespace-nowrap leading-[1.35] py-1 px-1" style="font-size: clamp(1.65rem, 7.2vw, 2.75rem);">
+            Today is the Auspicious Day!
+          </p>
+          <p class="font-serif italic text-base sm:text-lg text-gold-dark mt-1">
+            Abhijith &amp; Reshma are tying the knot today
+          </p>
         </div>
 
         <!-- STATE 3: POST-WEDDING THANK-YOU NOTE (From Dec 22, 2026 00:00 AM Onward) -->
@@ -642,8 +601,7 @@
     </section>
 
     <!-- =======================================================================
-         3. MAIN TRADITIONAL WEDDING CEREMONY CARD (GOLDEN FRAME MATCHING
-            "ENTER THE WEDDING" BUTTON & BANANA LEAVES KEPT EXACTLY AS APPROVED)
+         3. MAIN TRADITIONAL WEDDING CEREMONY CARD (GOLDEN FRAME & BANANA LEAVES)
          ======================================================================= -->
     <section class="relative py-8 px-4 sm:px-6 overflow-hidden">
       <div class="reveal-scale relative max-w-md mx-auto rounded-[36px] p-4 sm:p-6 shadow-2xl border-2 border-[#FFF6D6] overflow-hidden" style="background: linear-gradient(135deg, #F3DFA2 0%, #D4AF37 50%, #AA8018 100%);">
@@ -758,7 +716,6 @@
 
             <!-- Second: Calligraphic Decoration + Malayalam Calendar Date -->
             <div class="my-4 flex flex-col items-center">
-              <!-- Upper Calligraphic Flourish SVG -->
               <svg class="w-44 sm:w-52 h-4 text-gold" viewBox="0 0 240 24" fill="none">
                 <path d="M10 12 C50 12 75 2 105 12 C112 14 116 6 120 4 C124 6 128 14 135 12 C165 2 190 12 230 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
                 <circle cx="120" cy="12" r="2.5" fill="currentColor"/>
@@ -776,7 +733,6 @@
                 രാവിലെ 10.45 നും 11.30 നും മദ്ധ്യേ
               </p>
 
-              <!-- Lower Calligraphic Flourish SVG -->
               <svg class="w-44 sm:w-52 h-4 text-gold mt-1.5" viewBox="0 0 240 24" fill="none">
                 <path d="M10 12 C50 12 75 22 105 12 C112 10 116 18 120 20 C124 18 128 10 135 12 C165 22 190 12 230 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
                 <circle cx="120" cy="12" r="2.5" fill="currentColor"/>
@@ -792,7 +748,7 @@
             </p>
           </div>
 
-          <!-- Venue Details: HI-TECH AUDITORIUM, PALAKAD, KERALA, 678004 -->
+          <!-- Venue Details -->
           <div class="relative z-10 mb-6">
             <div class="flex items-center justify-center gap-1.5 text-gold-dark mb-1">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -962,7 +918,7 @@
         <span class="text-xs text-espresso/60 italic">Live responses appear below</span>
       </div>
 
-      <!-- Dynamic Guest Wishes Wall Feed (Starts Empty) -->
+      <!-- Dynamic Guest Wishes Wall Feed -->
       <div id="wishesWallContainer" class="space-y-4 max-h-[540px] overflow-y-auto pr-1 relative z-10"></div>
     </section>
 
@@ -1142,331 +1098,372 @@
     <img id="lightboxImg" src="" alt="Fullscreen couple portrait" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl border border-gold/40 object-contain" />
   </div>
 
+  <!-- WEDDING DAY ONLY (Dec 20, 2026): Centered Square Venue Popup with Blurred Background & Close (X) Button -->
+  <div
+    id="weddingDayTopVenueCard"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/45 backdrop-blur-md"
+    onclick="if (event.target === this) closeWeddingDayVenuePopup();"
+  >
+    <div
+      class="relative aspect-square w-full max-w-[300px] sm:max-w-[320px] rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-2xl border border-gold-light/70"
+      style="background: linear-gradient(135deg, rgba(27, 59, 34, 0.96) 0%, rgba(45, 90, 54, 0.96) 100%);"
+    >
+      <button
+        type="button"
+        onclick="closeWeddingDayVenuePopup()"
+        aria-label="Close Venue Popup"
+        class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 border border-gold-light/50 text-gold-light flex items-center justify-center text-lg leading-none cursor-pointer transition-colors"
+      >
+        &times;
+      </button>
+
+      <p class="font-script text-3xl sm:text-4xl text-gold-light leading-snug px-2">
+        See You at the Muhurtham
+      </p>
+      <p class="font-serif text-sm sm:text-base text-champagne/95 tracking-wide mt-2">
+        Hi-Tech Auditorium • Palakkad, Kerala
+      </p>
+      <a
+        href="https://maps.google.com/?q=HI-TECH+AUDITORIUM+PALAKKAD+KERALA+678004"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-5 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#F3DFA2] via-[#D4AF37] to-[#AA8018] text-[#2C1E0B] font-serif text-xs uppercase tracking-[0.2em] font-bold border border-[#FFF6D6] shadow-md hover:scale-105 active:scale-95 transition-transform"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        <span>Open Google Maps</span>
+      </a>
+    </div>
+  </div>
+
   <!-- =========================================================================
-       INTERACTIVE SCRIPTS
+       CORE INTERACTIVE SCRIPTS (PETALS, MUSIC FADE-IN, COUNTDOWN, SLIDER, REVEAL)
        ========================================================================= -->
   <script>
-    // 1. CINEMATIC FULL-SCREEN ZOOM-OUT REVEAL & DEFAULT SONG 1 AUDIO SYSTEM WITH 3-SECOND 50% SOOTHING FADE-IN
-    let isMusicPlaying = false;
-    let isMuted = false;
-    let currentSongKey = 'song1';
-    let synth = null;
-    let melodyLoop = null;
-    let audioFadeInterval = null;
-    let isInvitationOpen = false;
-    const DEFAULT_MAX_VOLUME = 0.50; // 50% Default Volume
-    const FADE_IN_DURATION_MS = 3000; // Ultra-Soothing 3-Second Fade-In
+    // Safe early stubs for guestbook actions before ES module finishes loading
+    window.submitGuestEntry = window.submitGuestEntry || function (e) { if (e) e.preventDefault(); };
+    window.likeWish = window.likeWish || function () {};
 
-    // Default Song 1 Configuration:
-    // Place song1.mp3 in your project folder.
-    // If song1.mp3 is not yet uploaded, a gentle instrumental melody plays as fallback.
-    const songIds = ['song1'];
-    const fallbackMelodies = {
-      song1: {
-        bpm: 68,
-        chords: [
-          ['C4', 'E4', 'G4', 'B4'],
-          ['A3', 'C4', 'E4', 'G4'],
-          ['F3', 'A3', 'C4', 'E4'],
-          ['G3', 'B3', 'D4', 'F4']
-        ]
-      }
-    };
-
-    function openInvitation() {
-      if (isInvitationOpen) return;
-      isInvitationOpen = true;
-
-      const heroSection = document.getElementById('heroSection');
-      const musicToggle = document.getElementById('musicToggle');
-
-      // 1. Trigger smooth full-screen zoom-out on the hero image, slide down the top badge, & reveal quote/scroll cue
-      heroSection.classList.remove('is-closeup');
-      heroSection.classList.add('is-revealed');
-
-      // 2. Unlock page scrolling so user can explore all remaining details below
-      document.body.classList.remove('stage-locked');
-
-      // 3. Play Song 1 by default (calmly fading in to 50% volume over 3 seconds) & show speaker button
-      selectWeddingSong('song1');
-      musicToggle.classList.remove('hidden');
-      musicToggle.classList.add('flex');
-
-      // 4. Celebratory petal burst & activate scroll reveal
-      triggerCelebrationPetalBurst();
-      setTimeout(() => {
-        checkScrollReveal();
-      }, 400);
-    }
-
-    function returnToCoverScreen() {
-      const heroSection = document.getElementById('heroSection');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      setTimeout(() => {
-        isInvitationOpen = false;
-        heroSection.classList.remove('is-revealed');
-        heroSection.classList.add('is-closeup');
-        document.body.classList.add('stage-locked');
-      }, 450);
-    }
-
-    function stopAllAudioTracks() {
-      if (audioFadeInterval) {
-        clearInterval(audioFadeInterval);
-        audioFadeInterval = null;
-      }
-      songIds.forEach(key => {
-        const audioEl = document.getElementById('audio_' + key);
-        if (audioEl) {
-          audioEl.pause();
-          audioEl.currentTime = 0;
-          audioEl.volume = 0;
-        }
-      });
-      try {
-        if (melodyLoop) {
-          melodyLoop.stop();
-          melodyLoop.dispose();
-          melodyLoop = null;
-        }
-        if (typeof Tone !== 'undefined' && Tone.Transport) {
-          Tone.Transport.stop();
-        }
-      } catch (e) {}
-    }
-
-    function fadeInHtmlAudio(audioEl, durationMs = FADE_IN_DURATION_MS, targetVolume = DEFAULT_MAX_VOLUME) {
-      if (audioFadeInterval) {
-        clearInterval(audioFadeInterval);
-        audioFadeInterval = null;
-      }
-      audioEl.volume = 0;
-      const steps = 60;
-      const stepTime = durationMs / steps;
-      let currentStep = 0;
-
-      audioFadeInterval = setInterval(() => {
-        currentStep++;
-        const progress = Math.min(1, currentStep / steps);
-        // Smooth quadratic ease-in curve so the music starts as a whisper and gently blooms to 50%
-        const easedVolume = targetVolume * (progress * progress);
-        audioEl.volume = Math.min(targetVolume, easedVolume);
-        if (currentStep >= steps) {
-          audioEl.volume = targetVolume;
-          clearInterval(audioFadeInterval);
-          audioFadeInterval = null;
-        }
-      }, stepTime);
-    }
-
-    async function startFallbackSynthForSong(songKey) {
-      try {
-        if (typeof Tone === 'undefined') return;
-        await Tone.start();
-        if (!synth) {
-          synth = new Tone.PolySynth(Tone.Synth, {
-            oscillator: { type: 'sine' },
-            envelope: { attack: 1.5, decay: 1.5, sustain: 0.4, release: 2.8 }
-          }).toDestination();
-        }
-        // Calmly ramp synth volume over 3 seconds to a softer 50%-equivalent level (-22 dB)
-        synth.volume.value = -52;
-        synth.volume.rampTo(-22, 3.0);
-
-        if (melodyLoop) {
-          melodyLoop.stop();
-          melodyLoop.dispose();
-        }
-        const config = fallbackMelodies[songKey] || fallbackMelodies.song1;
-        let chordIdx = 0;
-        Tone.Transport.bpm.value = config.bpm;
-        melodyLoop = new Tone.Loop((time) => {
-          synth.triggerAttackRelease(config.chords[chordIdx], '2n', time);
-          chordIdx = (chordIdx + 1) % config.chords.length;
-        }, '1m').start(0);
-
-        Tone.Transport.start();
-        isMusicPlaying = true;
-        isMuted = false;
-        updateMusicUI(true);
-      } catch (e) {
-        console.log('Audio waiting for user gesture');
-      }
-    }
-
-    function selectWeddingSong(songKey) {
-      currentSongKey = songKey;
-      isMuted = false;
-      stopAllAudioTracks();
-
-      const audioEl = document.getElementById('audio_' + songKey);
-      if (audioEl) {
-        audioEl.volume = 0;
-        // Attempt to play song1.mp3 with a calm 3-second fade-in up to 50% volume
-        const playPromise = audioEl.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              isMusicPlaying = true;
-              fadeInHtmlAudio(audioEl, FADE_IN_DURATION_MS, DEFAULT_MAX_VOLUME);
-              updateMusicUI(true);
-            })
-            .catch(() => {
-              startFallbackSynthForSong(songKey);
-            });
-        } else {
-          startFallbackSynthForSong(songKey);
-        }
-      } else {
-        startFallbackSynthForSong(songKey);
-      }
-    }
-
-    function toggleMuteCurrentSong() {
-      if (isMusicPlaying && !isMuted) {
-        stopAllAudioTracks();
-        isMusicPlaying = false;
-        isMuted = true;
-        updateMusicUI(false);
-      } else {
-        isMuted = false;
-        selectWeddingSong('song1');
-      }
-    }
-
-    // Clicking the speaker icon directly mutes/unmutes Song 1
-    document.getElementById('musicToggle').addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMuteCurrentSong();
-    });
-
-    function updateMusicUI(playing) {
-      const speakerOnIcon = document.getElementById('speakerOnIcon');
-      const speakerOffIcon = document.getElementById('speakerOffIcon');
-      if (playing) {
-        speakerOnIcon.classList.remove('hidden');
-        speakerOffIcon.classList.add('hidden');
-      } else {
-        speakerOnIcon.classList.add('hidden');
-        speakerOffIcon.classList.remove('hidden');
-      }
-    }
-
-    // 2. CONTINUOUS FALLING ROSE & JASMINE PETALS CANVAS
+    // =========================================================================
+    // 1. CONTINUOUS FALLING JASMINE & ROSE PETALS CANVAS
+    // =========================================================================
     const canvas = document.getElementById('petalCanvas');
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas ? canvas.getContext('2d') : null;
     let petals = [];
 
     function resizeCanvas() {
+      if (!canvas) return;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const petalPalette = [
+      'rgba(255, 253, 245, 0.88)', // Jasmine white
+      'rgba(244, 194, 194, 0.78)', // Soft blush rose
+      'rgba(235, 168, 178, 0.72)', // Rose petal pink
+      'rgba(218, 178, 68, 0.62)'   // Subtle golden shimmer
+    ];
 
     class Petal {
       constructor(isBurst = false) {
         this.reset(isBurst);
-        if (!isBurst) this.y = Math.random() * canvas.height;
       }
 
       reset(isBurst = false) {
-        this.x = Math.random() * canvas.width;
-        this.y = isBurst ? canvas.height * 0.45 : -25;
-        this.size = Math.random() * 9 + 5;
-        this.speedY = isBurst ? (Math.random() * 2.8 + 1.2) : (Math.random() * 1.1 + 0.45);
-        this.speedX = Math.random() * 1.2 - 0.6;
+        this.x = Math.random() * (canvas ? canvas.width : window.innerWidth);
+        this.y = isBurst
+          ? (Math.random() * -120 - 10)
+          : (Math.random() * -(canvas ? canvas.height : window.innerHeight));
+        this.size = Math.random() * 5.5 + 4.5;
+        this.speedY = isBurst ? (Math.random() * 1.9 + 1.1) : (Math.random() * 0.85 + 0.45);
+        this.speedX = (Math.random() - 0.5) * 0.9;
         this.angle = Math.random() * Math.PI * 2;
-        this.spin = Math.random() * 0.025 - 0.0125;
-        this.type = Math.random() > 0.28 ? 'petal' : 'gold';
-        const palette = [
-          'rgba(255, 252, 242, 0.85)', // Mullappoo Jasmine white
-          'rgba(244, 194, 194, 0.72)', // Soft blush lotus petal
-          'rgba(232, 165, 152, 0.68)', // Warm peach petal
-          'rgba(212, 175, 55, 0.65)'   // Shimmering gold leaf
-        ];
-        this.color = palette[Math.floor(Math.random() * palette.length)];
+        this.spin = (Math.random() - 0.5) * 0.035;
+        this.swayAmp = Math.random() * 0.7 + 0.3;
+        this.swayPhase = Math.random() * Math.PI * 2;
+        this.color = petalPalette[Math.floor(Math.random() * petalPalette.length)];
+        this.isHeart = Math.random() < 0.35;
+        this.isBurst = isBurst;
       }
 
       update() {
         this.y += this.speedY;
-        this.x += this.speedX + Math.sin(this.y * 0.012) * 0.45;
+        this.swayPhase += 0.025;
+        this.x += this.speedX + Math.sin(this.swayPhase) * this.swayAmp;
         this.angle += this.spin;
-        if (this.y > canvas.height + 25) {
+
+        if (canvas && this.y > canvas.height + 24) {
+          if (this.isBurst) {
+            return false;
+          }
           this.reset(false);
+          this.y = -18;
         }
+        return true;
       }
 
       draw() {
+        if (!ctx) return;
         ctx.save();
         ctx.translate(this.x, this.y);
         ctx.rotate(this.angle);
         ctx.fillStyle = this.color;
-
-        if (this.type === 'petal') {
-          ctx.beginPath();
-          ctx.moveTo(0, -this.size * 0.5);
-          ctx.bezierCurveTo(
-            this.size * 0.7, -this.size * 0.9,
-            this.size * 0.9, this.size * 0.2,
-            0, this.size * 0.9
-          );
-          ctx.bezierCurveTo(
-            -this.size * 0.9, this.size * 0.2,
-            -this.size * 0.7, -this.size * 0.9,
-            0, -this.size * 0.5
-          );
-          ctx.fill();
+        ctx.beginPath();
+        if (this.isHeart) {
+          const s = this.size * 0.65;
+          ctx.moveTo(0, s * 0.35);
+          ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.1, s * 0.8, 0, s * 1.45);
+          ctx.bezierCurveTo(s * 1.1, s * 0.8, s, -s * 0.4, 0, s * 0.35);
         } else {
-          ctx.beginPath();
-          ctx.ellipse(0, 0, this.size * 0.45, this.size * 0.25, 0, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.ellipse(0, 0, this.size, this.size * 0.58, 0, 0, Math.PI * 2);
         }
+        ctx.fill();
         ctx.restore();
       }
     }
 
-    for (let i = 0; i < 42; i++) {
-      petals.push(new Petal(false));
+    for (let i = 0; i < 28; i++) {
+      const p = new Petal(false);
+      p.y = Math.random() * window.innerHeight;
+      petals.push(p);
     }
 
     function animatePetals() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      petals.forEach(p => {
-        p.update();
-        p.draw();
-      });
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        petals = petals.filter((p) => {
+          const alive = p.update();
+          if (alive) p.draw();
+          return alive;
+        });
+      }
       requestAnimationFrame(animatePetals);
     }
     animatePetals();
 
     function triggerCelebrationPetalBurst() {
-      for (let i = 0; i < 36; i++) {
-        const burstPetal = new Petal(true);
-        burstPetal.x = canvas.width * 0.5 + (Math.random() - 0.5) * canvas.width * 0.7;
-        burstPetal.y = canvas.height * (0.15 + Math.random() * 0.45);
-        burstPetal.speedY = Math.random() * 2.5 + 1.0;
-        burstPetal.speedX = (Math.random() - 0.5) * 3.2;
-        petals.push(burstPetal);
-      }
-      if (petals.length > 130) {
-        petals.splice(42, petals.length - 130);
+      for (let i = 0; i < 48; i++) {
+        petals.push(new Petal(true));
       }
     }
     window.triggerCelebrationPetalBurst = triggerCelebrationPetalBurst;
 
-    // 3. LIVE COUNTDOWN & AUTOMATIC DATE-BASED KEEPSAKE TRANSITIONS
-    // - Before Dec 20, 2026 00:00 AM IST: Live Countdown to 10:45 AM
-    // - Dec 20, 2026 00:00 AM – Dec 21, 2026 11:59 PM IST: Wedding Day Status Badge + Top Green Venue Card + Petal Shower
-    // - From Dec 22, 2026 00:00 AM IST onward: Newlyweds Thank-You Note in Golden-Serif & Calligraphic Style
+    // =========================================================================
+    // 2. AUDIO ENGINE (SONG 1 DEFAULT, 50% MAX VOLUME, 3-SECOND SOOTHING FADE-IN)
+    // =========================================================================
+    const DEFAULT_MAX_VOLUME = 0.50;
+    const FADE_IN_DURATION_MS = 3000;
+    let isMuted = false;
+    let fadeIntervalId = null;
+    let usingToneFallback = false;
+    let toneSynth = null;
+    let toneLoop = null;
+    let toneGainNode = null;
+
+    function updateSpeakerIcons() {
+      const onIcon = document.getElementById('speakerOnIcon');
+      const offIcon = document.getElementById('speakerOffIcon');
+      if (!onIcon || !offIcon) return;
+      if (isMuted) {
+        onIcon.classList.add('hidden');
+        offIcon.classList.remove('hidden');
+      } else {
+        onIcon.classList.remove('hidden');
+        offIcon.classList.add('hidden');
+      }
+    }
+
+    function clearAudioFade() {
+      if (fadeIntervalId) {
+        clearInterval(fadeIntervalId);
+        fadeIntervalId = null;
+      }
+    }
+
+    function fadeInAudioElement(audioEl) {
+      clearAudioFade();
+      audioEl.volume = 0;
+      const totalSteps = 60;
+      const stepTime = FADE_IN_DURATION_MS / totalSteps;
+      let currentStep = 0;
+
+      fadeIntervalId = setInterval(() => {
+        currentStep++;
+        if (isMuted) {
+          audioEl.volume = 0;
+          clearAudioFade();
+          return;
+        }
+        const progress = Math.min(currentStep / totalSteps, 1);
+        const easedVolume = DEFAULT_MAX_VOLUME * (progress * progress);
+        audioEl.volume = Math.min(easedVolume, DEFAULT_MAX_VOLUME);
+
+        if (progress >= 1) {
+          clearAudioFade();
+        }
+      }, stepTime);
+    }
+
+    async function startToneFallbackMusic() {
+      if (typeof Tone === 'undefined') return;
+      try {
+        await Tone.start();
+        if (toneLoop) {
+          toneLoop.stop();
+          toneLoop.dispose();
+          toneLoop = null;
+        }
+        if (toneSynth) {
+          toneSynth.dispose();
+          toneSynth = null;
+        }
+        if (toneGainNode) {
+          toneGainNode.dispose();
+          toneGainNode = null;
+        }
+
+        toneGainNode = new Tone.Gain(0).toDestination();
+        const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).connect(toneGainNode);
+        toneSynth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.9, decay: 0.8, sustain: 0.5, release: 2.2 }
+        }).connect(reverb);
+
+        // Soft Kalyani / auspicious ambient progression
+        const chords = [
+          ['C4', 'E4', 'G4'],
+          ['D4', 'F#4', 'A4'],
+          ['E4', 'G4', 'B4'],
+          ['G3', 'B3', 'D4']
+        ];
+        let chordIdx = 0;
+        toneLoop = new Tone.Loop((time) => {
+          if (!isMuted && toneSynth) {
+            toneSynth.triggerAttackRelease(chords[chordIdx % chords.length], '2n', time, 0.28);
+            chordIdx++;
+          }
+        }, '2.2').start(0);
+
+        Tone.Transport.start();
+        usingToneFallback = true;
+
+        // Smooth 3-second fade-in up to 50% volume
+        toneGainNode.gain.setValueAtTime(0, Tone.now());
+        if (!isMuted) {
+          toneGainNode.gain.linearRampToValueAtTime(DEFAULT_MAX_VOLUME * 0.45, Tone.now() + (FADE_IN_DURATION_MS / 1000));
+        }
+      } catch (err) {
+        console.warn('Ambient audio fallback skipped:', err);
+      }
+    }
+
+    function startDefaultSong() {
+      const audioEl = document.getElementById('audio_song1');
+      if (!audioEl) {
+        startToneFallbackMusic();
+        return;
+      }
+
+      audioEl.muted = isMuted;
+      audioEl.volume = 0;
+
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            usingToneFallback = false;
+            if (!isMuted) {
+              fadeInAudioElement(audioEl);
+            }
+          })
+          .catch(() => {
+            startToneFallbackMusic();
+          });
+      }
+    }
+
+    const musicToggleBtn = document.getElementById('musicToggle');
+    if (musicToggleBtn) {
+      musicToggleBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        updateSpeakerIcons();
+
+        const audioEl = document.getElementById('audio_song1');
+        if (audioEl && !usingToneFallback) {
+          audioEl.muted = isMuted;
+          if (!isMuted) {
+            audioEl.volume = DEFAULT_MAX_VOLUME;
+            audioEl.play().catch(() => {});
+          }
+        }
+        if (usingToneFallback && toneGainNode && typeof Tone !== 'undefined') {
+          toneGainNode.gain.rampTo(isMuted ? 0 : DEFAULT_MAX_VOLUME * 0.45, 0.35);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. HERO OPEN / RETURN TO COVER SCREEN
+    // =========================================================================
+    function openInvitation() {
+      document.body.classList.remove('stage-locked');
+      const hero = document.getElementById('heroSection');
+      if (hero) {
+        hero.classList.remove('is-closeup');
+        hero.classList.add('is-revealed');
+      }
+
+      const toggleBtn = document.getElementById('musicToggle');
+      if (toggleBtn) {
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.classList.add('flex');
+      }
+
+      startDefaultSong();
+      triggerCelebrationPetalBurst();
+      revealVisibleElements();
+    }
+
+    function returnToCoverScreen() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        const hero = document.getElementById('heroSection');
+        if (hero) {
+          hero.classList.remove('is-revealed');
+          hero.classList.add('is-closeup');
+        }
+        document.body.classList.add('stage-locked');
+      }, 450);
+    }
+
+    // =========================================================================
+    // 4. DATE-TRIGGERED COUNTDOWN, WEDDING DAY POPUP & POST-WEDDING THANK-YOU
+    // =========================================================================
     const weddingMidnightTimestamp = new Date('2026-12-20T00:00:00+05:30').getTime();
     const weddingMuhurthamTimestamp = new Date('2026-12-20T10:45:00+05:30').getTime();
     const thankYouStartTimestamp = new Date('2026-12-22T00:00:00+05:30').getTime();
+
     let hasTriggeredWeddingDayOpeningPetals = false;
+    let weddingDayVenueDismissed = false;
+
+    function closeWeddingDayVenuePopup() {
+      weddingDayVenueDismissed = true;
+      const topVenueCard = document.getElementById('weddingDayTopVenueCard');
+      if (topVenueCard) {
+        topVenueCard.classList.add('hidden');
+        topVenueCard.classList.remove('flex');
+      }
+    }
 
     function updateCountdown() {
-      const now = new Date().getTime();
+      // TEMPORARY WEDDING DAY PREVIEW MODE (Simulating 20 December 2026, 09:00 AM IST)
+      // Tell me "switch back to normal" to restore: const now = Date.now();
+      const now = new Date('2026-12-20T09:00:00+05:30').getTime();
+
       const countdownGroup = document.getElementById('countdownTimerGroup');
       const weddingDayGroup = document.getElementById('weddingDayStatusGroup');
       const thankYouGroup = document.getElementById('postWeddingThankYouGroup');
@@ -1476,17 +1473,23 @@
       if (now >= thankYouStartTimestamp) {
         if (countdownGroup) countdownGroup.classList.add('hidden');
         if (weddingDayGroup) weddingDayGroup.classList.add('hidden');
-        if (topVenueCard) topVenueCard.classList.add('hidden');
+        if (topVenueCard) {
+          topVenueCard.classList.add('hidden');
+          topVenueCard.classList.remove('flex');
+        }
         if (thankYouGroup) thankYouGroup.classList.remove('hidden');
         return;
       }
 
-      // STATE 2: Starting midnight on Dec 20, 2026 (00:00 AM) -> Auspicious Day Badge + Top Venue Quick-Card + Celebratory Petals
+      // STATE 2: Starting midnight on Dec 20, 2026 (00:00 AM) -> Single-Line Golden Calligraphic Display + Square Venue Popup + Celebratory Petals
       if (now >= weddingMidnightTimestamp) {
         if (countdownGroup) countdownGroup.classList.add('hidden');
         if (thankYouGroup) thankYouGroup.classList.add('hidden');
         if (weddingDayGroup) weddingDayGroup.classList.remove('hidden');
-        if (topVenueCard) topVenueCard.classList.remove('hidden');
+        if (topVenueCard && !weddingDayVenueDismissed) {
+          topVenueCard.classList.remove('hidden');
+          topVenueCard.classList.add('flex');
+        }
 
         if (!hasTriggeredWeddingDayOpeningPetals) {
           hasTriggeredWeddingDayOpeningPetals = true;
@@ -1499,219 +1502,227 @@
       if (countdownGroup) countdownGroup.classList.remove('hidden');
       if (weddingDayGroup) weddingDayGroup.classList.add('hidden');
       if (thankYouGroup) thankYouGroup.classList.add('hidden');
-      if (topVenueCard) topVenueCard.classList.add('hidden');
-
-      const diff = weddingMuhurthamTimestamp - now;
-      if (diff <= 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
-        return;
+      if (topVenueCard) {
+        topVenueCard.classList.add('hidden');
+        topVenueCard.classList.remove('flex');
       }
 
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      const distance = Math.max(0, weddingMuhurthamTimestamp - now);
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
 
-      document.getElementById('days').textContent = String(d).padStart(2, '0');
-      document.getElementById('hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minsEl = document.getElementById('minutes');
+      const secsEl = document.getElementById('seconds');
+
+      if (daysEl) daysEl.textContent = String(d).padStart(2, '0');
+      if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
+      if (minsEl) minsEl.textContent = String(m).padStart(2, '0');
+      if (secsEl) secsEl.textContent = String(s).padStart(2, '0');
     }
-    setInterval(updateCountdown, 1000);
+
     updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-    // 4. SCROLL REVEAL OBSERVER
-    function checkScrollReveal() {
-      const elements = document.querySelectorAll('.reveal-up, .reveal-scale');
-      const windowHeight = window.innerHeight;
-      elements.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < windowHeight - 40) {
-          el.classList.add('active');
-        }
-      });
+    // =========================================================================
+    // 5. CALENDAR INVITE (.ICS) & QUICK WISH HELPER
+    // =========================================================================
+    function addToCalendar() {
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Abhijith & Reshma Wedding//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20261220T051500Z',
+        'DTEND:20261220T060000Z',
+        'SUMMARY:Wedding of Abhijith & Reshma',
+        'DESCRIPTION:Main Traditional Wedding Muhurtham (10.45am to 11.30am) at Hi-Tech Auditorium, Palakkad, Kerala.',
+        'LOCATION:HI-TECH AUDITORIUM, PALAKAD, KERALA, 678004',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ];
+      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Abhijith_and_Reshma_Wedding.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
-    window.addEventListener('scroll', checkScrollReveal, { passive: true });
-    window.addEventListener('load', checkScrollReveal);
 
-    // 5. LIGHTBOX MODAL FOR GALLERY & 5-PHOTO STACKED BLUR SLIDER
-    let activeGalleryIdx = 0;
-    const totalGallerySlides = 5;
-    let touchStartX = 0;
-    let touchEndX = 0;
-    let isSwipingGallery = false;
+    function insertQuickWish(text) {
+      const msgBox = document.getElementById('guestMessage');
+      if (msgBox) {
+        msgBox.value = text;
+        msgBox.focus();
+      }
+    }
+
+    // =========================================================================
+    // 6. 5-PHOTO SLIDING GALLERY WITH STACKED BLURRED PREVIEW & LIGHTBOX
+    // =========================================================================
+    let currentGalleryIndex = 0;
+    const galleryCards = Array.from(document.querySelectorAll('.gallery-slide-card'));
+    const galleryDots = Array.from(document.querySelectorAll('#galleryDots button'));
+    const totalSlides = galleryCards.length;
 
     function updateGallerySlider() {
-      const cards = document.querySelectorAll('.gallery-slide-card');
-      const dots = document.querySelectorAll('#galleryDots button');
-
-      cards.forEach((card, idx) => {
-        const diff = (idx - activeGalleryIdx + totalGallerySlides) % totalGallerySlides;
-
-        if (diff === 0) {
-          // Active front card in sharp focus
-          card.style.zIndex = '20';
-          card.style.opacity = '1';
+      galleryCards.forEach((card, idx) => {
+        const rel = (idx - currentGalleryIndex + totalSlides) % totalSlides;
+        if (rel === 0) {
+          card.style.transform = 'translateX(-50%) translateY(0px) scale(1)';
           card.style.filter = 'blur(0px)';
-          card.style.transform = 'translate3d(-50%, 0px, 0) scale(1) rotate(0deg)';
-        } else if (diff === 1) {
-          // Next card peeking below & right in blur format
-          card.style.zIndex = '15';
-          card.style.opacity = '0.82';
-          card.style.filter = 'blur(3.5px)';
-          card.style.transform = 'translate3d(-41%, 28px, 0) scale(0.91) rotate(3deg)';
-        } else if (diff === 2) {
-          // Second stacked card peeking further below & behind in blur format
-          card.style.zIndex = '10';
-          card.style.opacity = '0.58';
-          card.style.filter = 'blur(5px)';
-          card.style.transform = 'translate3d(-50%, 52px, 0) scale(0.83) rotate(-1.5deg)';
-        } else if (diff === totalGallerySlides - 1) {
-          // Previous card peeking below & left in blur format
-          card.style.zIndex = '14';
+          card.style.opacity = '1';
+          card.style.zIndex = '20';
+        } else if (rel === 1) {
+          card.style.transform = 'translateX(-45%) translateY(22px) scale(0.92)';
+          card.style.filter = 'blur(2.5px)';
           card.style.opacity = '0.78';
-          card.style.filter = 'blur(3.5px)';
-          card.style.transform = 'translate3d(-59%, 28px, 0) scale(0.91) rotate(-3deg)';
+          card.style.zIndex = '15';
+        } else if (rel === 2) {
+          card.style.transform = 'translateX(-55%) translateY(42px) scale(0.85)';
+          card.style.filter = 'blur(4px)';
+          card.style.opacity = '0.52';
+          card.style.zIndex = '10';
+        } else if (rel === totalSlides - 1) {
+          card.style.transform = 'translateX(-56%) translateY(26px) scale(0.90)';
+          card.style.filter = 'blur(3px)';
+          card.style.opacity = '0.62';
+          card.style.zIndex = '12';
         } else {
-          // Deepest stacked card in blur format
+          card.style.transform = 'translateX(-50%) translateY(54px) scale(0.78)';
+          card.style.filter = 'blur(5px)';
+          card.style.opacity = '0.32';
           card.style.zIndex = '5';
-          card.style.opacity = '0.35';
-          card.style.filter = 'blur(6px)';
-          card.style.transform = 'translate3d(-50%, 66px, 0) scale(0.76) rotate(0deg)';
         }
       });
 
-      dots.forEach((dot, idx) => {
-        if (idx === activeGalleryIdx) {
-          dot.className = 'w-5 h-2 rounded-full bg-gold-dark transition-all';
+      galleryDots.forEach((dot, idx) => {
+        if (idx === currentGalleryIndex) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-gold-dark transition-all cursor-pointer';
         } else {
-          dot.className = 'w-2 h-2 rounded-full bg-gold/35 transition-all';
+          dot.className = 'w-2 h-2 rounded-full bg-gold/35 transition-all cursor-pointer';
         }
       });
     }
 
-    function changeGallerySlide(step) {
-      activeGalleryIdx = (activeGalleryIdx + step + totalGallerySlides) % totalGallerySlides;
+    function changeGallerySlide(delta) {
+      currentGalleryIndex = (currentGalleryIndex + delta + totalSlides) % totalSlides;
       updateGallerySlider();
     }
 
     function goToGallerySlide(index) {
-      activeGalleryIdx = index;
+      currentGalleryIndex = ((index % totalSlides) + totalSlides) % totalSlides;
       updateGallerySlider();
     }
 
     function handleGalleryCardClick(index) {
-      if (isSwipingGallery) return;
-      if (index === activeGalleryIdx) {
-        const cards = document.querySelectorAll('.gallery-slide-card');
-        const img = cards[index].querySelector('img');
-        if (img) openLightbox(img.src);
-      } else {
+      if (index !== currentGalleryIndex) {
         goToGallerySlide(index);
+        return;
+      }
+      const card = galleryCards[index];
+      const img = card ? card.querySelector('img') : null;
+      if (img && img.src) {
+        openLightbox(img.src);
       }
     }
-
-    // Touch & Mouse Drag Swipe Support on Gallery Stage
-    const galleryStage = document.getElementById('gallerySliderStage');
-    if (galleryStage) {
-      galleryStage.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-        isSwipingGallery = false;
-      }, { passive: true });
-
-      galleryStage.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const delta = touchEndX - touchStartX;
-        if (Math.abs(delta) > 36) {
-          isSwipingGallery = true;
-          if (delta < 0) {
-            changeGallerySlide(1);
-          } else {
-            changeGallerySlide(-1);
-          }
-          setTimeout(() => { isSwipingGallery = false; }, 120);
-        }
-      }, { passive: true });
-
-      let mouseDownX = null;
-      galleryStage.addEventListener('mousedown', (e) => {
-        mouseDownX = e.clientX;
-        isSwipingGallery = false;
-      });
-      window.addEventListener('mouseup', (e) => {
-        if (mouseDownX === null) return;
-        const delta = e.clientX - mouseDownX;
-        mouseDownX = null;
-        if (Math.abs(delta) > 40) {
-          isSwipingGallery = true;
-          if (delta < 0) {
-            changeGallerySlide(1);
-          } else {
-            changeGallerySlide(-1);
-          }
-          setTimeout(() => { isSwipingGallery = false; }, 120);
-        }
-      });
-    }
-    updateGallerySlider();
 
     function openLightbox(src) {
       const modal = document.getElementById('lightboxModal');
       const img = document.getElementById('lightboxImg');
-      img.src = src;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      if (modal && img) {
+        img.src = src;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
     }
 
     function closeLightbox() {
       const modal = document.getElementById('lightboxModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
-    // 6. SAVE TO GOOGLE CALENDAR
-    function addToCalendar() {
-      const title = encodeURIComponent("Abhijith & Reshma's Traditional Wedding Ceremony");
-      const details = encodeURIComponent("Join us to celebrate the auspicious wedding Muhurtham of Abhijith and Reshma (10.45am to 11.30am) at Hi-Tech Auditorium, Palakkad, Kerala, 678004.");
-      const location = encodeURIComponent("HI-TECH AUDITORIUM, PALAKKAD, KERALA, 678004");
-      const dates = "20261220T051500Z/20261220T083000Z";
-      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
-      window.open(url, '_blank');
+    // Touch & pointer swipe support for the 5-photo sliding deck
+    const sliderStage = document.getElementById('gallerySliderStage');
+    if (sliderStage) {
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      sliderStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      sliderStage.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 35) {
+          changeGallerySlide(diff > 0 ? 1 : -1);
+        }
+      }, { passive: true });
     }
 
-    function insertQuickWish(text) {
-      const box = document.getElementById('guestMessage');
-      box.value = text;
-      box.focus();
+    updateGallerySlider();
+
+    // =========================================================================
+    // 7. SCROLL REVEAL OBSERVER
+    // =========================================================================
+    function revealVisibleElements() {
+      const revealEls = document.querySelectorAll('.reveal-up, .reveal-scale');
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('active');
+        }
+      });
     }
 
-    // Safe fallback stubs so form handlers never throw before the Firebase module finishes loading
-    window.submitGuestEntry = window.submitGuestEntry || function (e) {
-      if (e && e.preventDefault) e.preventDefault();
-    };
-    window.likeWish = window.likeWish || function () {};
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up, .reveal-scale').forEach((el) => {
+        revealObserver.observe(el);
+      });
+    } else {
+      window.addEventListener('scroll', revealVisibleElements, { passive: true });
+      revealVisibleElements();
+    }
   </script>
 
-  <!-- 7. PUBLIC LIVE GUEST WISHES WALL (SHARED ACROSS ALL VISITORS IN REAL TIME) -->
+  <!-- =========================================================================
+       8. PUBLIC LIVE GUEST WISHES WALL (FIREBASE CLOUD FIRESTORE)
+       ========================================================================= -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, addDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'default-app-id';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
 
     function parseFirebaseConfig() {
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) return null;
-        if (typeof __firebase_config === 'object') return __firebase_config;
-        const parsed = JSON.parse(__firebase_config);
-        return parsed && typeof parsed === 'object' ? parsed : null;
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          return typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+        }
       } catch (e) {
-        return null;
+        console.warn('Could not parse injected Firebase config:', e);
       }
+      return null;
     }
 
     const firebaseConfig = parseFirebaseConfig() || {
@@ -1724,13 +1735,15 @@
       measurementId: "G-Q7NEK6DSN6"
     };
 
+    const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'default-app-id';
+
     let db = null;
     let auth = null;
     let currentUser = null;
     let guestEntries = [];
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1738,40 +1751,32 @@
         .replace(/'/g, '&#39;');
     }
 
-    function formatWishTime(createdAt) {
-      if (!createdAt) return 'Just now';
-      const diffMs = Date.now() - createdAt;
+    function formatWishTime(timestamp) {
+      if (!timestamp) return 'Just now';
+      const diffMs = Date.now() - timestamp;
       const diffMins = Math.floor(diffMs / 60000);
       if (diffMins < 1) return 'Just now';
-      if (diffMins < 60) return `${diffMins} min${diffMins === 1 ? '' : 's'} ago`;
+      if (diffMins < 60) return `${diffMins}m ago`;
       const diffHours = Math.floor(diffMins / 60);
-      if (diffHours < 24) return `${diffHours} hr${diffHours === 1 ? '' : 's'} ago`;
-      const dateObj = new Date(createdAt);
-      return dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      if (diffHours < 24) return `${diffHours}h ago`;
+      const date = new Date(timestamp);
+      return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
     }
 
     function renderGuestWishes() {
       const container = document.getElementById('wishesWallContainer');
       const totalWishesEl = document.getElementById('totalWishesCount');
       const totalGuestsEl = document.getElementById('totalGuestsCount');
-      if (!container || !totalWishesEl || !totalGuestsEl) return;
 
-      totalWishesEl.textContent = guestEntries.length;
-      totalGuestsEl.textContent = guestEntries.length;
+      if (totalWishesEl) totalWishesEl.textContent = String(guestEntries.length);
+      if (totalGuestsEl) totalGuestsEl.textContent = String(guestEntries.length);
+      if (!container) return;
 
       if (guestEntries.length === 0) {
         container.innerHTML = `
-          <div class="glass-card rounded-2xl p-8 text-center border border-dashed border-gold/45">
-            <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mx-auto mb-3 text-gold-dark">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-              </svg>
-            </div>
-            <p class="font-serif italic text-lg text-espresso/80">
-              No wishes have been posted yet.
-            </p>
-            <p class="text-xs text-espresso/60 mt-1">
-              Be the first to bless Abhijith &amp; Reshma using the form above!
+          <div class="glass-card rounded-2xl p-6 text-center border border-gold/25">
+            <p class="font-serif italic text-base text-espresso/70">
+              Be the first to bless Abhijith &amp; Reshma with your heartfelt wishes! 🌸
             </p>
           </div>
         `;
@@ -1872,7 +1877,6 @@
                 ...docSnap.data()
               });
             });
-            // Sort newest wishes first in JavaScript memory
             loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             guestEntries = loaded;
             renderGuestWishes();
@@ -1949,10 +1953,12 @@
       nameInput.value = '';
       messageInput.value = '';
       const toast = document.getElementById('wishConfirmToast');
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 4500);
+      if (toast) {
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 4500);
+      }
     };
 
     initPublicWishes();
